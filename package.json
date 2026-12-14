@@ -1,0 +1,26 @@
+{
+  "name": "apick-registry-pdf-issuer",
+  "version": "1.0.0",
+  "description": "부동산 등기사항증명서 PDF 발급 — 검색어(주소)와 후보 순번으로 등기사항증명서를 발급받아 PDF 파일로 저장합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "registry-pdf-issuer": "bin/registry-pdf-issuer.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/registry-pdf-issuer.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "registry",
+    "pdf",
+    "document"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

@@ -1,0 +1,37 @@
+{
+  "sampleKind": "lines",
+  "sampleFile": "sample.txt",
+  "sampleValues": [
+    "서울특별시 예시구 예시동 12"
+  ],
+  "sampleOptions": {
+    "index": "1"
+  },
+  "mock": {
+    "/rest/registry_realestate_jobs": {
+      "__binary": "JVBERi0xLjQgbW9jaw==",
+      "filename": "registry.pdf",
+      "cost": 1300
+    }
+  },
+  "expect": {
+    "크기(bytes)": 13
+  },
+  "expectedRows": [
+    {
+      "입력값": "서울특별시 예시구 예시동 12",
+      "저장 파일": "out\\registry-pdf-issuer_서울특별시_예시구_예시동_12.pdf",
+      "크기(bytes)": 13,
+      "작업 ID": "",
+      "PDF 상태": "",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/registry_realestate_jobs"
+  ],
+  "expectedFirstParams": {
+    "query": "서울특별시 예시구 예시동 12",
+    "index": "1"
+  }
+}

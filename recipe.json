@@ -1,0 +1,69 @@
+{
+  "id": "apick-registry-pdf-issuer",
+  "bin": "registry-pdf-issuer",
+  "title": "부동산 등기사항증명서 PDF 발급",
+  "description": "검색어(주소)와 후보 순번으로 등기사항증명서를 발급받아 PDF 파일로 저장합니다.",
+  "usage": "<주소|-> --index 1 --yes",
+  "input": {
+    "type": "lines",
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "index",
+      "help": "검색 결과 후보 순번(1~100)",
+      "default": "1"
+    },
+    {
+      "name": "usage",
+      "help": "발급 용도"
+    },
+    {
+      "name": "cancelled",
+      "help": "말소사항 포함 여부(true/false)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/registry_realestate_jobs",
+      "params": {
+        "query": "{input}",
+        "index": "{opt.index}",
+        "usage": "{opt.usage}",
+        "include_cancelled": "{opt.cancelled}"
+      },
+      "output": "binary",
+      "saveExt": "pdf",
+      "timeoutMs": 180000
+    }
+  ],
+  "columns": [
+    {
+      "name": "저장 파일",
+      "path": [
+        "저장파일"
+      ]
+    },
+    {
+      "name": "크기(bytes)",
+      "path": [
+        "파일크기"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "작업 ID",
+      "path": [
+        "job_id"
+      ]
+    },
+    {
+      "name": "PDF 상태",
+      "path": [
+        "pdf"
+      ]
+    }
+  ],
+  "highCost": true
+}
